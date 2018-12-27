@@ -1,6 +1,6 @@
 As the *background* part of the CI is as important as the one in this repository, I'll try to describe it as well as I can for future reference.
 
-## systemd-pr-build ##
+# systemd-pr-build #
 This job is the main CI for the https://github.com/systemd/systemd repository. Configuration is as follows:
 
 ### General ###

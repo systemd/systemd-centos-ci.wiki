@@ -1,0 +1,57 @@
+As the *background* part of the CI is as important as the one in this repository, I'll try to describe it as well as I can for future reference.
+
+## systemd-pr-build ##
+This job is the main CI for the https://github.com/systemd/systemd repository. Configuration is as follows:
+
+### General ###
+- Discard old builds
+  - (Advanced) Days to keep artifacts: `180`
+- GitHub project
+  - Project url: `https://github.com/systemd/systemd`
+
+### ZMQ Event Publisher
+- Execute concurrent builds if necessary
+- Restrict where this project can be run
+  - Label Expression: `systemd-ci-slave01`
+- (Advanced) Use custom workspace
+  - Directory: `systemd-pr-build-$BUILD-NUMBER`
+
+### Source Code Management ###
+- Git
+  - Repositories
+    - Repository URL: `https://github.com/systemd/systemd.git`
+  - Branches to build
+    - Branch Specifier: `*/master`
+
+### Build Triggers ###
+- GitHub Pull Request Builder
+  - GitHub API credentials: `https://api.github.com : Systemd Connection ot Github` (token)
+  - Use github hooks for build triggering
+  - (Advanced) Build every pull request automatically without asking
+
+### Build Environment ###
+- Delete workspace before build starts
+
+### Build ###
+- Execute shell
+  - Command
+```bash
+#!/bin/sh
+
+ARGS=
+
+if [ "$ghprbPullId" ]; then
+	ARGS="$ARGS --pr $ghprbPullId "
+fi
+
+git clone https://github.com/systemd/systemd-centos-ci
+cd systemd-centos-ci
+
+
+./agent-control.py $ARGS
+```
+
+### Post-build actions ###
+- Archive the artifacts
+  - Files to archive: `systemd-centos-ci/artifacts_*/`
+- Delete workspace when build is done

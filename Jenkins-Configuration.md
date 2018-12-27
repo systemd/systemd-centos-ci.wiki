@@ -25,7 +25,7 @@ This job is the main CI for the https://github.com/systemd/systemd repository. C
 
 ### Build Triggers ###
 - GitHub Pull Request Builder
-  - GitHub API credentials: `https://api.github.com : Systemd Connection ot Github` (token)
+  - GitHub API credentials: `https://api.github.com : Systemd Connection to Github` (token)
   - Use github hooks for build triggering
   - (Advanced) Build every pull request automatically without asking
 
@@ -85,7 +85,7 @@ This jobs works as a CI for the CI repository - in other words, it's the most co
 
 ### Build Triggers ###
 - GitHub Pull Request Builder
-  - GitHub API credentials: `https://api.github.com : Systemd Connection ot Github` (token)
+  - GitHub API credentials: `https://api.github.com : Systemd Connection to Github` (token)
   - Use github hooks for build triggering
   - (Advanced) Build every pull request automatically without asking
 

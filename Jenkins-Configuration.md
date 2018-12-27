@@ -28,6 +28,8 @@ This job is the main CI for the https://github.com/systemd/systemd repository. C
   - GitHub API credentials: `https://api.github.com : Systemd Connection to Github` (token)
   - Use github hooks for build triggering
   - (Advanced) Build every pull request automatically without asking
+  - (Advanced) Trigger Setup
+    - (Add): `Cancel build on update`
 
 ### Build Environment ###
 - Delete workspace before build starts
@@ -88,7 +90,8 @@ This jobs works as a CI for the CI repository - in other words, it's the most co
   - GitHub API credentials: `https://api.github.com : Systemd Connection to Github` (token)
   - Use github hooks for build triggering
   - (Advanced) Build every pull request automatically without asking
-
+  - (Advanced) Trigger Setup
+    - (Add): `Cancel build on update`
 
 ### Build Environment ###
 - Delete workspace before build starts

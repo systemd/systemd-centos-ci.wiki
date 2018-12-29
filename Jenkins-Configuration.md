@@ -40,6 +40,7 @@ This job is the main CI for the https://github.com/systemd/systemd repository. C
 ```bash
 #!/bin/sh
 
+export PATH="/home/systemd/bin:$PATH"
 ARGS=
 
 if [ "$ghprbPullId" ]; then
@@ -55,7 +56,7 @@ cd systemd-centos-ci
 
 ### Post-build actions ###
 - Archive the artifacts
-  - Files to archive: `systemd-centos-ci/artifacts_*/`
+  - Files to archive: `systemd-centos-ci/artifacts_*/,systemd-centos-ci/index.html`
 - Delete workspace when build is done
 
 
@@ -102,6 +103,7 @@ This jobs works as a CI for the CI repository - in other words, it's the most co
 ```bash
 #!/bin/sh
 
+export PATH="/home/systemd/bin:$PATH"
 ARGS=
 
 if [ "$ghprbPullId" ]; then
@@ -114,6 +116,6 @@ fi
 
 ### Post-build actions ###
 - Archive the artifacts
-  - Files to archive: `artifacts_*/`
+  - Files to archive: `artifacts_*/,index.html`
 - Delete workspace when build is done
 

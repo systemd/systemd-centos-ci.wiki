@@ -14,7 +14,7 @@ This job is the main CI for the https://github.com/systemd/systemd repository. C
 - Restrict where this project can be run
   - Label Expression: `systemd-ci-slave01`
 - (Advanced) Use custom workspace
-  - Directory: `systemd-pr-build-$BUILD-NUMBER`
+  - Directory: `workspace/systemd-pr-build-$BUILD-NUMBER`
 
 ### Source Code Management ###
 - Git
@@ -77,7 +77,7 @@ This jobs works as a CI for the CI repository - in other words, it's the most co
 - Restrict where this project can be run
   - Label Expression: `systemd-ci-slave01`
 - (Advanced) Use custom workspace
-  - Directory: `systemd-ci-build-$BUILD-NUMBER`
+  - Directory: `workspace/systemd-ci-build-$BUILD-NUMBER`
 
 ### Source Code Management ###
 - Git

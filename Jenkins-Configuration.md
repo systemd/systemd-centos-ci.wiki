@@ -56,7 +56,7 @@ cd systemd-centos-ci
 
 ### Post-build actions ###
 - Archive the artifacts
-  - Files to archive: `systemd-centos-ci/artifacts_*/,systemd-centos-ci/index.html`
+  - Files to archive: `systemd-centos-ci/artifacts_*/,systemd-centos-ci/index.html*`
 - Delete workspace when build is done
 
 
@@ -116,6 +116,6 @@ fi
 
 ### Post-build actions ###
 - Archive the artifacts
-  - Files to archive: `artifacts_*/,index.html`
+  - Files to archive: `artifacts_*/,index.html*`
 - Delete workspace when build is done
 

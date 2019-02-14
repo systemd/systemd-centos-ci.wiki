@@ -111,6 +111,8 @@ if [ "$ghprbPullId" ]; then
 fi
 
 ./agent-control.py $ARGS
+./agent-control.py --rhel --branch staging $ARGS
+./agent-control.py --rhel --branch staging-next $ARGS
 ```
 
 

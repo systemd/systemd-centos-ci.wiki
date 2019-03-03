@@ -113,6 +113,11 @@ fi
 ./agent-control.py $ARGS
 ./agent-control.py --rhel --branch staging $ARGS
 ./agent-control.py --rhel --branch staging-next $ARGS
+./agent-control.py --rhel --vagrant $ARGS
+# Generate a correct index using all collected artifacts
+# Unfortunately, it will contain files from the systemd-centos-ci repository
+# but it's still better than going through all artifacts manually
+utils/generate-index.sh . index.html
 ```
 
 
